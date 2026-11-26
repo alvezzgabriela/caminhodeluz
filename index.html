@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caminho de Luz | Apoio Emocional & Superação — Maria Gabriela</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fontes Acolhedoras (Inter & Lora) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Ícones FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Lora', 'serif'],
+          },
+          colors: {
+            salvia: {
+              50: '#f4f7f5',
+              100: '#e3ebe6',
+              200: '#c7d8ce',
+              500: '#5b826d',
+              600: '#476856',
+              700: '#395345',
+            },
+            sereno: {
+              50: '#f2f7fa',
+              100: '#e1eef5',
+              500: '#4a7c9b',
+              600: '#3a647e',
+            },
+            areia: {
+              50: '#fbf9f5',
+              100: '#f5f0e6',
+              200: '#eae0ce',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos personalizados suaves e animações */
+    body {
+      background-color: #fbf9f5;
+      color: #2d3748;
+    }
+    .font-serif-title {
+      font-family: 'Lora', serif;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    .breathing-circle {
+      animation: pulseGentle 6s ease-in-out infinite;
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -8px rgba(71, 104, 86, 0.15);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-salvia-200 selection:text-salvia-700">
+
+  <!-- Barra de Notificação Flutuante (Toast para feedback sem alert()) -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-salvia-700 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 border border-salvia-500">
+      <i class="fa-solid fa-heart text-emerald-300"></i>
+      <span id="toast-message" class="text-sm font-medium">Mensagem copiada com carinho!</span>
+    </div>
+  </div>
+
+  <!-- 1. HEADER (CABEÇALHO E NAVEGAÇÃO) -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-areia-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <!-- Marca Acolhedora -->
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-salvia-500 to-sereno-500 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-seedling text-lg"></i>
+        </div>
+        <div>
+          <span class="font-serif-title font-semibold text-lg sm:text-xl text-salvia-700 block leading-none">Caminho de Luz</span>
+          <span class="text-[11px] text-slate-500 tracking-wide">Apoio & Superação</span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#inicio" class="hover:text-salvia-600 transition-colors">Início</a>
+        <a href="#biblioteca" class="hover:text-salvia-600 transition-colors">Mensagens & Textos</a>
+        <a href="#jogo-superacao" class="hover:text-salvia-600 transition-colors">Jogo da Superação</a>
+        <a href="#rede-apoio" class="hover:text-salvia-600 transition-colors">Ajuda & ONGs</a>
+        <a href="#contato" class="hover:text-salvia-600 transition-colors">Contato</a>
+      </nav>
+
+      <!-- Botão Emergência CVV 188 + Menu Mobile -->
+      <div class="flex items-center gap-2.5">
+        <a href="tel:188" title="Ligar gratuitamente para o CVV - 188" class="bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-2 transition-all">
+          <i class="fa-solid fa-phone-volume animate-pulse"></i>
+          <span>CVV 188</span>
+        </a>
+        <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-salvia-50">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-areia-200 px-4 py-3 space-y-2">
+      <a href="#inicio" class="block py-2 px-3 rounded-xl text-slate-700 hover:bg-salvia-50 font-medium">Início</a>
+      <a href="#biblioteca" class="block py-2 px-3 rounded-xl text-slate-700 hover:bg-salvia-50 font-medium">Mensagens & Textos</a>
+      <a href="#jogo-superacao" class="block py-2 px-3 rounded-xl text-slate-700 hover:bg-salvia-50 font-medium">Jogo da Superação</a>
+      <a href="#rede-apoio" class="block py-2 px-3 rounded-xl text-slate-700 hover:bg-salvia-50 font-medium">Ajuda & ONGs</a>
+      <a href="#contato" class="block py-2 px-3 rounded-xl text-slate-700 hover:bg-salvia-50 font-medium">Sobre & Contato</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION (SEÇÃO PRINCIPAL) -->
+  <section id="inicio" class="relative overflow-hidden bg-gradient-to-b from-sereno-50 via-salvia-50 to-areia-50 pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Coluna de Texto -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-salvia-200 text-salvia-700 text-xs font-semibold shadow-sm">
+          <i class="fa-solid fa-hand-holding-heart text-salvia-500"></i>
+          <span>Você não precisa carregar tudo sozinho(a)</span>
+        </div>
+
+        <h1 class="font-serif-title text-3xl sm:text-5xl font-semibold text-slate-800 leading-tight">
+          Um espaço seguro para respirar, acolher suas emoções e <span class="text-salvia-600">recomeçar</span>.
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Mesmo nos dias nublados, existe um caminho possível. Explore textos de conforto, participe da nossa jornada interativa de superação e encontre canais gratuitos de apoio psicológico e emocional.
+        </p>
+
+        <!-- Botões de Ação (CTAs) -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+          <a href="#biblioteca" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-salvia-600 hover:bg-salvia-700 text-white font-semibold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Ler Mensagens de Apoio</span>
+          </a>
+          <a href="#jogo-superacao" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-sereno-50 text-sereno-600 border border-sereno-200 font-semibold shadow-sm transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-compass"></i>
+            <span>Jogar: Trilha da Superação</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Coluna Visual Interativa: Exercício Rápido de Respiração -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="bg-white/90 backdrop-blur border border-areia-200 rounded-3xl p-7 sm:p-8 shadow-lg max-w-sm w-full text-center space-y-5 animate-float">
+          <span class="text-xs uppercase tracking-widest font-semibold text-sereno-600">Pausa de 10 Segundos</span>
+          <div class="relative w-36 h-36 mx-auto flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full bg-salvia-100 breathing-circle"></div>
+            <div class="relative w-24 h-24 rounded-full bg-gradient-to-tr from-salvia-500 to-sereno-500 text-white flex flex-col items-center justify-center shadow-inner">
+              <i class="fa-solid fa-wind text-xl mb-1"></i>
+              <span id="breath-guide-text" class="text-xs font-medium">Inspire...</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Acompanhe o círculo: inspire profundamente pelo nariz por 4 segundos e solte devagar pela boca.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BIBLIOTECA INTERATIVA DE MENSAGENS E TEXTOS DE AUTOAJUDA -->
+  <section id="biblioteca" class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+      <span class="text-xs font-bold uppercase tracking-wider text-salvia-600">Palavras que Acolhem</span>
+      <h2 class="font-serif-title text-2xl sm:text-4xl font-semibold text-slate-800">Biblioteca de Mensagens & Textos</h2>
+      <p class="text-slate-600 text-sm sm:text-base">
+        Busque por como você está se sentindo hoje ou sorteie uma dose diária de acolhimento para o seu coração.
+      </p>
+    </div>
+
+    <!-- Gerador de Dose Diária de Acolhimento -->
+    <div class="bg-gradient-to-r from-salvia-600 to-sereno-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-2 text-center md:text-left flex-1">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-salvia-100">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>Dose Diária de Acolhimento</span>
+        </div>
+        <p id="daily-quote-text" class="font-serif-title italic text-lg sm:text-xl leading-relaxed">
+          "Você já sobreviveu a 100% dos seus dias mais difíceis. Respire fundo: um passo pequeno ainda é progresso."
+        </p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2.5 shrink-0">
+        <button id="btn-new-quote" class="px-5 py-3 rounded-2xl bg-white text-salvia-700 hover:bg-areia-50 font-semibold text-sm shadow transition-all flex items-center gap-2">
+          <i class="fa-solid fa-shuffle"></i>
+          <span>Nova Mensagem</span>
+        </button>
+        <button id="btn-copy-quote" class="px-4 py-3 rounded-2xl bg-salvia-700/60 hover:bg-salvia-700 text-white border border-white/20 font-medium text-sm transition-all flex items-center gap-2" title="Copiar frase">
+          <i class="fa-regular fa-copy"></i>
+          <span>Copiar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Pesquisa e Filtros por Categoria -->
+    <div class="bg-white p-4 sm:p-5 rounded-3xl border border-areia-200 shadow-sm mb-8 space-y-4">
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Pesquisar por palavra-chave (ex: ansiedade, calma, recomeço, medo, força)..."
+          class="w-full pl-11 pr-4 py-3 rounded-2xl bg-areia-50 border border-areia-200 focus:outline-none focus:ring-2 focus:ring-salvia-500 text-sm text-slate-700"
+        >
+      </div>
+
+      <!-- Botões de Filtro -->
+      <div class="flex flex-wrap items-center gap-2" id="category-filters">
+        <button data-category="todos" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-salvia-600 text-white transition-all">
+          Todos os Textos
+        </button>
+        <button data-category="Ansiedade" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-salvia-50 text-salvia-700 hover:bg-salvia-100 transition-all">
+          Ansiedade & Calma
+        </button>
+        <button data-category="Motivação" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-salvia-50 text-salvia-700 hover:bg-salvia-100 transition-all">
+          Motivação & Força
+        </button>
+        <button data-category="Autocuidado" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-salvia-50 text-salvia-700 hover:bg-salvia-100 transition-all">
+          Autocuidado
+        </button>
+        <button data-category="Recomeços" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-salvia-50 text-salvia-700 hover:bg-salvia-100 transition-all">
+          Recomeços
+        </button>
+      </div>
+    </div>
+
+    <!-- Grade de Cards de Textos -->
+    <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Renderizado dinamicamente via JavaScript -->
+    </div>
+
+    <!-- Mensagem caso a busca não encontre nada -->
+    <div id="no-results-box" class="hidden text-center py-12 bg-white rounded-3xl border border-areia-200">
+      <i class="fa-regular fa-face-smile-beam text-3xl text-salvia-500 mb-2"></i>
+      <p class="text-slate-600 font-medium">Nenhum texto encontrado com esse termo.</p>
+      <button id="btn-reset-search" class="mt-3 text-sm text-salvia-600 underline font-semibold">Limpar filtros e mostrar todos</button>
+    </div>
+  </section>
+
+  <!-- 4. JOGO DE SUPERAÇÃO INTERATIVO: TRILHA DA SUPERAÇÃO -->
+  <section id="jogo-superacao" class="py-16 sm:py-20 px-4 sm:px-6 bg-gradient-to-b from-areia-100/70 to-sereno-50/70 border-y border-areia-200">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sereno-100 text-sereno-600 text-xs font-bold uppercase tracking-wider">
+          <i class="fa-solid fa-gamepad"></i> Experiência Interativa
+        </span>
+        <h2 class="font-serif-title text-2xl sm:text-4xl font-semibold text-slate-800">Jogo: Trilha da Superação</h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Enfrente os desafios emocionais do dia a dia escolhendo atitudes saudáveis de acolhimento. Cada passo fortalece sua resiliência e desbloqueia mensagens especiais!
+        </p>
+      </div>
+
+      <!-- Container Principal do Jogo -->
+      <div class="bg-white rounded-3xl shadow-xl border border-areia-200 overflow-hidden">
+        <!-- Barra Superior de Progresso e Pontos -->
+        <div class="bg-salvia-700 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+              <i class="fa-solid fa-mountain-sun text-amber-300"></i>
+            </div>
+            <div>
+              <span class="text-xs text-salvia-200 block">Etapa da Jornada</span>
+              <span id="game-step-label" class="font-bold text-sm sm:text-base">Início da Caminhada</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="bg-white/15 px-3.5 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-2">
+              <i class="fa-solid fa-heart-pulse text-rose-300"></i>
+              <span>Resiliência: <strong id="game-score">0</strong> pts</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de Progresso Visual -->
+        <div class="w-full bg-salvia-100 h-2.5">
+          <div id="game-progress-bar" class="bg-gradient-to-r from-salvia-500 to-sereno-500 h-2.5 transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <!-- Área Dinâmica do Jogo -->
+        <div id="game-stage" class="p-6 sm:p-10">
+          <!-- Tela Inicial do Jogo -->
+          <div id="game-start-screen" class="text-center max-w-lg mx-auto space-y-6 py-4">
+            <div class="w-20 h-20 mx-auto rounded-3xl bg-salvia-50 border border-salvia-200 text-salvia-600 flex items-center justify-center text-4xl shadow-sm">
+              <i class="fa-solid fa-person-walking"></i>
+            </div>
+            <div class="space-y-2">
+              <h3 class="font-serif-title text-2xl font-semibold text-slate-800">Pronto(a) para dar o primeiro passo?</h3>
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Nesta jornada de <strong>5 etapas</strong>, você encontrará obstáculos como a <em>Nuvem da Ansiedade</em> e a <em>Autocrítica</em>. Escolha as respostas mais gentis consigo mesmo(a) para chegar ao Topo da Serenidade.
+              </p>
+            </div>
+            <button id="btn-start-game" class="px-8 py-4 rounded-2xl bg-salvia-600 hover:bg-salvia-700 text-white font-semibold shadow-md hover:shadow-lg transition-all inline-flex items-center gap-2.5">
+              <i class="fa-solid fa-play"></i>
+              <span>Iniciar Trilha da Superação</span>
+            </button>
+          </div>
+
+          <!-- Tela de Desafio Ativo (Oculta inicialmente) -->
+          <div id="game-play-screen" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row items-center gap-5 bg-areia-50 p-5 rounded-2xl border border-areia-200">
+              <div id="obstacle-icon" class="w-16 h-16 shrink-0 rounded-2xl bg-sereno-100 text-sereno-600 flex items-center justify-center text-3xl">
+                <i class="fa-solid fa-cloud-bolt"></i>
+              </div>
+              <div class="text-center sm:text-left space-y-1">
+                <span id="obstacle-badge" class="text-xs font-bold uppercase tracking-wider text-sereno-600">Obstáculo 1 de 5</span>
+                <h3 id="obstacle-title" class="font-serif-title text-xl sm:text-2xl font-semibold text-slate-800">Título do Obstáculo</h3>
+                <p id="obstacle-desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">Descrição do desafio emocional.</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Como você escolhe lidar com esse momento?</p>
+              <div id="game-options" class="grid grid-cols-1 gap-3">
+                <!-- Opções inseridas via JS -->
+              </div>
+            </div>
+
+            <!-- Feedback da Escolha -->
+            <div id="game-feedback" class="hidden p-5 rounded-2xl border space-y-4">
+              <div class="flex items-start gap-3">
+                <i id="feedback-icon" class="fa-solid fa-circle-check text-xl mt-0.5"></i>
+                <div class="space-y-1">
+                  <h4 id="feedback-title" class="font-bold text-base">Excelente escolha!</h4>
+                  <p id="feedback-text" class="text-sm leading-relaxed"></p>
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <button id="btn-next-step" class="px-6 py-2.5 rounded-xl bg-salvia-600 hover:bg-salvia-700 text-white font-semibold text-sm transition-all flex items-center gap-2">
+                  <span>Continuar Caminhada</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tela Final de Celebração (Oculta inicialmente) -->
+          <div id="game-end-screen" class="hidden text-center max-w-xl mx-auto space-y-6 py-4">
+            <div class="w-24 h-24 mx-auto rounded-full bg-amber-100 text-amber-500 flex items-center justify-center text-5xl shadow-inner animate-bounce">
+              <i class="fa-solid fa-sun"></i>
+            </div>
+            <div class="space-y-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-salvia-600">Jornada Concluída!</span>
+              <h3 class="font-serif-title text-2xl sm:text-3xl font-semibold text-slate-800">Você alcançou o Topo da Serenidade!</h3>
+              <p class="text-slate-600 text-sm sm:text-base">
+                Sua pontuação final de resiliência foi <strong id="final-score" class="text-salvia-700 text-lg">0</strong> pontos. Lembre-se: na vida real, cada pequeno gesto de autocompaixão também conta como vitória.
+              </p>
+            </div>
+
+            <!-- Certificado / Mensagem Desbloqueada -->
+            <div class="bg-gradient-to-br from-salvia-50 to-sereno-50 border border-salvia-200 rounded-2xl p-6 text-left space-y-2 shadow-sm">
+              <div class="flex items-center gap-2 text-salvia-700 font-semibold text-sm">
+                <i class="fa-solid fa-award text-amber-500"></i>
+                <span>Mensagem de Superação Desbloqueada:</span>
+              </div>
+              <p class="font-serif-title italic text-slate-700 text-base leading-relaxed">
+                "Mesmo quando o caminho parece íngreme, você tem dentro de si a coragem para pedir ajuda, descansar quando preciso e recomeçar quantas vezes forem necessárias. Sua vida importa."
+              </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button id="btn-restart-game" class="px-6 py-3 rounded-2xl bg-salvia-600 hover:bg-salvia-700 text-white font-semibold text-sm shadow transition-all flex items-center gap-2">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span>Jogar Novamente</span>
+              </button>
+              <a href="#rede-apoio" class="px-6 py-3 rounded-2xl bg-white border border-salvia-200 text-salvia-700 hover:bg-salvia-50 font-semibold text-sm transition-all flex items-center gap-2">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+                <span>Conhecer Rede de Apoio</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. REDE DE APOIO, ONGS E CONTATOS GOVERNAMENTAIS -->
+  <section id="rede-apoio" class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto space-y-3 mb-12">
+      <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Ajuda Profissional e Gratuita</span>
+      <h2 class="font-serif-title text-2xl sm:text-4xl font-semibold text-slate-800">Rede de Apoio, ONGs & Canais Oficiais</h2>
+      <p class="text-slate-600 text-sm sm:text-base">
+        Pedir ajuda é um ato de coragem. Conheça serviços gratuitos, sigilosos e disponíveis em todo o Brasil e na região de Pedra Dourada - MG.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Card 1: CVV -->
+      <div class="bg-white rounded-3xl p-6 border border-rose-200 shadow-sm card-hover flex flex-col justify-between">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold">24 Horas • Gratuito</span>
+            <i class="fa-solid fa-phone-volume text-rose-500 text-xl"></i>
+          </div>
+          <h3 class="font-serif-title text-xl font-semibold text-slate-800">CVV — Centro de Valorização da Vida</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Apoio emocional e prevenção do suicídio. Atendimento voluntário, gratuito e sob total sigilo por telefone, chat ou e-mail.
+          </p>
+        </div>
+        <div class="pt-5 mt-4 border-t border-slate-100 flex flex-wrap gap-2">
+          <a href="tel:188" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors">
+            Ligar 188
+          </a>
+          <a href="https://www.cvv.org.br" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition-colors">
+            Site / Chat CVV
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2: SUS / CAPS -->
+      <div class="bg-white rounded-3xl p-6 border border-sereno-200 shadow-sm card-hover flex flex-col justify-between">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-sereno-50 text-sereno-600 text-xs font-bold">Rede Pública • SUS</span>
+            <i class="fa-solid fa-hospital-user text-sereno-500 text-xl"></i>
+          </div>
+          <h3 class="font-serif-title text-xl font-semibold text-slate-800">CAPS & Disque Saúde 136</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Os Centros de Atenção Psicossocial (CAPS) oferecem atendimento gratuito com psicólogos e psiquiatras pelo SUS. Ligue 136 para informações.
+          </p>
+        </div>
+        <div class="pt-5 mt-4 border-t border-slate-100 flex flex-wrap gap-2">
+          <a href="tel:136" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-sereno-600 hover:bg-sereno-700 text-white text-xs font-semibold transition-colors">
+            Ligar 136
+          </a>
+          <a href="https://www.gov.br/saude/pt-br/composicao/saes/desmad/raps/caps" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-sereno-50 hover:bg-sereno-100 text-sereno-700 text-xs font-semibold transition-colors">
+            Portal Gov.br
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3: Pode Falar (UNICEF) -->
+      <div class="bg-white rounded-3xl p-6 border border-salvia-200 shadow-sm card-hover flex flex-col justify-between">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-salvia-50 text-salvia-700 text-xs font-bold">Jovens 13 a 24 anos</span>
+            <i class="fa-solid fa-comments text-salvia-600 text-xl"></i>
+          </div>
+          <h3 class="font-serif-title text-xl font-semibold text-slate-800">Pode Falar — Canal UNICEF</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Canal anônimo e gratuito de ajuda em saúde mental criado pelo UNICEF para adolescentes e jovens conversarem sem julgamentos.
+          </p>
+        </div>
+        <div class="pt-5 mt-4 border-t border-slate-100">
+          <a href="https://www.podefalar.org.br" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 px-3 rounded-xl bg-salvia-600 hover:bg-salvia-700 text-white text-xs font-semibold transition-colors">
+            Acessar Pode Falar
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 4: Mapa da Saúde Mental -->
+      <div class="bg-white rounded-3xl p-6 border border-areia-200 shadow-sm card-hover flex flex-col justify-between">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">ONG / Iniciativa Social</span>
+            <i class="fa-solid fa-map-location-dot text-amber-600 text-xl"></i>
+          </div>
+          <h3 class="font-serif-title text-xl font-semibold text-slate-800">Mapa da Saúde Mental</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Plataforma colaborativa que reúne clínicas-escola, ONGs e projetos que oferecem terapia gratuita ou a preços sociais em todo o Brasil.
+          </p>
+        </div>
+        <div class="pt-5 mt-4 border-t border-slate-100">
+          <a href="https://mapasaudemental.com.br" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition-colors">
+            Encontrar Atendimento
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 5: Disque 100 e Ligue 180 -->
+      <div class="bg-white rounded-3xl p-6 border border-areia-200 shadow-sm card-hover flex flex-col justify-between">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold">Proteção & Direitos</span>
+            <i class="fa-solid fa-shield-heart text-purple-600 text-xl"></i>
+          </div>
+          <h3 class="font-serif-title text-xl font-semibold text-slate-800">Disque 100 & Ligue 180</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Canais governamentais gratuitos 24h: <strong>Disque 100</strong> (Direitos Humanos) e <strong>Ligue 180</strong> (Central de Atendimento à Mulher).
+          </p>
+        </div>
+        <div class="pt-5 mt-4 border-t border-slate-100 flex gap-2">
+          <a href="tel:100" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition-colors">
+            Disque 100
+          </a>
+          <a href="tel:180" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-semibold transition-colors">
+            Ligue 180
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 6: Apoio Local Pedra Dourada - MG -->
+      <div class="bg-gradient-to-br from-salvia-50 to-white rounded-3xl p-6 border border-salvia-200 shadow-sm card-hover flex flex-col justify-between">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-salvia-600 text-white text-xs font-bold">Apoio Local • MG</span>
+            <i class="fa-solid fa-location-dot text-salvia-600 text-xl"></i>
+          </div>
+          <h3 class="font-serif-title text-xl font-semibold text-slate-800">Pedra Dourada — MG (UBS & CRAS)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Moradores de <strong>Pedra Dourada - MG</strong> podem buscar acolhimento presencial na <strong>Unidade Básica de Saúde (UBS)</strong> ou no <strong>CRAS Municipal</strong> para encaminhamento psicológico.
+          </p>
+        </div>
+        <div class="pt-5 mt-4 border-t border-salvia-100">
+          <span class="block text-center py-2.5 px-3 rounded-xl bg-salvia-100 text-salvia-700 text-xs font-semibold">
+            Procure a UBS ou CRAS do seu bairro
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SOBRE A IDEALIZADORA & CONTATO -->
+  <section id="contato" class="py-16 sm:py-20 px-4 sm:px-6 bg-white border-t border-areia-200">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <!-- Apresentação da Idealizadora -->
+      <div class="lg:col-span-6 space-y-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-salvia-600">Sobre o Projeto</span>
+        <h2 class="font-serif-title text-2xl sm:text-3xl font-semibold text-slate-800">
+          Idealizado por Maria Gabriela Alves da Silva
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          O <strong>Caminho de Luz</strong> nasceu em <strong>Pedra Dourada - MG</strong> com o propósito de oferecer palavras de conforto, ferramentas leves de reflexão e acesso rápido a redes de apoio emocional para quem está passando por momentos difíceis.
+        </p>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Acreditamos que falar sobre sentimentos e compartilhar esperança transforma vidas. Se quiser conversar, sugerir textos ou saber mais sobre o projeto, entre em contato pelos canais abaixo:
+        </p>
+
+        <!-- Cartões de Contato Direto -->
+        <div class="space-y-3 pt-2">
+          <a href="https://wa.me/5532985114371?text=Ol%C3%A1%20Maria%20Gabriela!%20Vim%20pelo%20site%20Caminho%20de%20Luz." target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-all group">
+            <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl shadow-sm group-hover:scale-105 transition-transform">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-emerald-700 block">WhatsApp Direto</span>
+              <span class="font-bold text-slate-800 text-sm sm:text-base">(32) 98511-4371</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/psg.gabii_/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-pink-50 hover:bg-pink-100 border border-pink-200 transition-all group">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center text-xl shadow-sm group-hover:scale-105 transition-transform">
+              <i class="fa-brands fa-instagram"></i>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-pink-700 block">Instagram Oficial</span>
+              <span class="font-bold text-slate-800 text-sm sm:text-base">@psg.gabii_</span>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-areia-50 border border-areia-200">
+            <div class="w-11 h-11 rounded-xl bg-salvia-600 text-white flex items-center justify-center text-xl">
+              <i class="fa-solid fa-map-pin"></i>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-salvia-700 block">Localização</span>
+              <span class="font-bold text-slate-800 text-sm sm:text-base">Pedra Dourada — Minas Gerais</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulário de Acolhimento / Mensagem -->
+      <div class="lg:col-span-6 bg-areia-50 p-6 sm:p-8 rounded-3xl border border-areia-200 shadow-sm">
+        <h3 class="font-serif-title text-xl font-semibold text-slate-800 mb-2">Deixe uma Mensagem ou Desabafo</h3>
+        <p class="text-xs sm:text-sm text-slate-600 mb-6">
+          Escrever sobre o que sentimos já ajuda a aliviar o peso. Sua mensagem será enviada diretamente para o WhatsApp do projeto se desejar.
+        </p>
+
+        <form id="contact-form" class="space-y-4">
+          <div>
+            <label for="sender-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Seu Nome (ou apelido)</label>
+            <input type="text" id="sender-name" required placeholder="Como gostaria de ser chamado(a)?" class="w-full px-4 py-3 rounded-2xl bg-white border border-areia-200 focus:outline-none focus:ring-2 focus:ring-salvia-500 text-sm">
+          </div>
+
+          <div>
+            <label for="sender-feeling" class="block text-xs font-semibold text-slate-700 mb-1.5">Como você está se sentindo hoje?</label>
+            <select id="sender-feeling" class="w-full px-4 py-3 rounded-2xl bg-white border border-areia-200 focus:outline-none focus:ring-2 focus:ring-salvia-500 text-sm text-slate-700">
+              <option value="Buscando motivação">Buscando motivação e esperança</option>
+              <option value="Ansioso(a) ou cansado(a)">Um pouco ansioso(a) ou cansado(a)</option>
+              <option value="Quero sugerir um texto">Quero sugerir um texto de autoajuda</option>
+              <option value="Apenas agradecer">Apenas agradecer pelo projeto</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="sender-message" class="block text-xs font-semibold text-slate-700 mb-1.5">Sua Mensagem</label>
+            <textarea id="sender-message" rows="4" required placeholder="Escreva aqui com calma..." class="w-full px-4 py-3 rounded-2xl bg-white border border-areia-200 focus:outline-none focus:ring-2 focus:ring-salvia-500 text-sm"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-salvia-600 hover:bg-salvia-700 text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>Enviar Mensagem pelo WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (RODAPÉ) -->
+  <footer class="bg-salvia-700 text-salvia-100 py-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto space-y-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 border-b border-salvia-600 pb-6 text-center md:text-left">
+        <div>
+          <span class="font-serif-title text-xl font-semibold text-white">Caminho de Luz — Apoio & Superação</span>
+          <p class="text-xs text-salvia-200 mt-1">
+            Projeto desenvolvido para <strong>Maria Gabriela Alves da Silva</strong> • Pedra Dourada - MG • @psg.gabii_
+          </p>
+        </div>
+        <div class="flex items-center gap-4 text-sm">
+          <a href="#inicio" class="hover:text-white transition-colors">Início</a>
+          <a href="#biblioteca" class="hover:text-white transition-colors">Textos</a>
+          <a href="#jogo-superacao" class="hover:text-white transition-colors">Jogo</a>
+          <a href="#rede-apoio" class="hover:text-white transition-colors">ONGs & Ajuda</a>
+        </div>
+      </div>
+
+      <!-- Aviso Importante de Saúde -->
+      <div class="bg-salvia-800/60 rounded-2xl p-4 text-xs text-salvia-200 leading-relaxed flex items-start gap-3">
+        <i class="fa-solid fa-circle-info text-amber-300 text-base mt-0.5 shrink-0"></i>
+        <p>
+          <strong>Aviso Importante:</strong> Este site tem caráter educativo, informativo e de acolhimento emocional, não substituindo acompanhamento médico, psicológico ou psiquiátrico profissional. Em caso de crise ou sofrimento intenso, ligue gratuitamente para o <strong>CVV (188)</strong> ou procure a unidade de saúde mais próxima.
+        </p>
+      </div>
+
+      <p class="text-center text-xs text-salvia-300">
+        &copy; 2026 Caminho de Luz — Maria Gabriela Alves da Silva. Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL PARA LEITURA COMPLETA DE TEXTO -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-areia-200 p-6 sm:p-8 space-y-5 relative">
+      <button id="close-modal-btn" aria-label="Fechar leitura" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-areia-100 hover:bg-areia-200 text-slate-600 flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="space-y-2 pr-8">
+        <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-salvia-100 text-salvia-700 text-xs font-bold">Categoria</span>
+        <h3 id="modal-title" class="font-serif-title text-2xl sm:text-3xl font-semibold text-slate-800">Título do Texto</h3>
+        <p id="modal-read-time" class="text-xs text-slate-400">Tempo de leitura: 2 min</p>
+      </div>
+
+      <div id="modal-body" class="text-slate-700 text-sm sm:text-base leading-relaxed space-y-4 border-t border-areia-200 pt-4">
+        <!-- Conteúdo completo do texto -->
+      </div>
+
+      <div class="pt-4 border-t border-areia-200 flex flex-wrap justify-between items-center gap-3">
+        <button id="modal-copy-btn" class="px-5 py-2.5 rounded-xl bg-salvia-600 hover:bg-salvia-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors">
+          <i class="fa-regular fa-copy"></i>
+          <span>Copiar Texto para Compartilhar</span>
+        </button>
+        <button id="modal-done-btn" class="px-5 py-2.5 rounded-xl bg-areia-100 hover:bg-areia-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors">
+          Concluir Leitura
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT COMPLETO -->
+  <script>
+    // ==========================================
+    // 1. UTILITÁRIOS E NOTIFICAÇÃO SUAVE (TOAST)
+    // ==========================================
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    function copyTextToClipboard(text) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Mensagem copiada! Compartilhe com alguém especial.');
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Menu Mobile Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Guia de Respiração no Hero
+    const breathText = document.getElementById('breath-guide-text');
+    let inhaling = true;
+    setInterval(() => {
+      inhaling = !inhaling;
+      breathText.textContent = inhaling ? 'Inspire...' : 'Expire...';
+    }, 3000);
+
+    // ==========================================
+    // 2. DOSE DIÁRIA DE ACOLHIMENTO
+    // ==========================================
+    const dailyQuotes = [
+      "Você já sobreviveu a 100% dos seus dias mais difíceis. Respire fundo: um passo pequeno ainda é progresso.",
+      "Não se cobre ter todas as respostas hoje. Às vezes, o maior ato de coragem é apenas descansar e continuar amanhã.",
+      "Você é digno(a) de amor, paciência e acolhimento — especialmente de si mesmo(a).",
+      "As tempestades não duram para sempre. Mesmo agora, suas raízes estão se fortalecendo em silêncio.",
+      "Pedir ajuda não significa fraqueza; significa que você valoriza a sua própria história.",
+      "Seja gentil com o seu processo. Cada pessoa floresce no seu próprio tempo."
+    ];
+
+    let currentQuoteIndex = 0;
+    const dailyQuoteEl = document.getElementById('daily-quote-text');
+    document.getElementById('btn-new-quote').addEventListener('click', () => {
+      currentQuoteIndex = (currentQuoteIndex + 1) % dailyQuotes.length;
+      dailyQuoteEl.textContent = `"${dailyQuotes[currentQuoteIndex]}"`;
+    });
+
+    document.getElementById('btn-copy-quote').addEventListener('click', () => {
+      copyTextToClipboard(dailyQuoteEl.textContent);
+    });
+
+    // ==========================================
+    // 3. BIBLIOTECA DE MENSAGENS E TEXTOS
+    // ==========================================
+    const articlesData = [
+      {
+        id: 1,
+        title: "Quando a ansiedade aperta o peito",
+        category: "Ansiedade",
+        readTime: "2 min de leitura",
+        summary: "A ansiedade costuma nos levar para um futuro que ainda não existe. Aprenda a voltar suavemente para o agora.",
+        paragraphs: [
+          "Quando a mente acelera e o coração parece querer sair pela boca, a primeira reação costuma ser lutar contra a sensação. Porém, lutar contra a ansiedade muitas vezes aumenta a tensão.",
+          "Experimente a técnica dos 5 sentidos: olhe ao redor e nomeie 3 coisas que você pode ver, 2 coisas que pode tocar agora mesmo (como o tecido da sua roupa) e 1 som que consegue ouvir.",
+          "Lembre-se: uma crise de ansiedade é desconfortável, mas ela tem início, meio e fim. Você está seguro(a) neste momento."
+        ]
+      },
+      {
+        id: 2,
+        title: "A beleza dos recomeços silenciosos",
+        category: "Recomeços",
+        readTime: "3 min de leitura",
+        summary: "Recomeçar não exige fogos de artifício. Muitas vezes começa no instante em que você decide tentar de novo.",
+        paragraphs: [
+          "Temos o hábito de achar que recomeçar significa mudar toda a nossa vida de uma única vez. Na verdade, os recomeços mais verdadeiros são silenciosos.",
+          "Recomeçar pode ser arrumar a cama depois de uma semana difícil, beber um copo de água, mandar uma mensagem para um amigo ou marcar aquela consulta que você vinha adiando.",
+          "Não importa quantas vezes você precisou parar. Enquanto houver fôlego, existe a chance de escrever uma página mais leve."
+        ]
+      },
+      {
+        id: 3,
+        title: "Descansar também faz parte da caminhada",
+        category: "Autocuidado",
+        readTime: "2 min de leitura",
+        summary: "Você não é uma máquina. Permitir-se pausar sem culpa é essencial para cuidar da saúde emocional.",
+        paragraphs: [
+          "Vivemos em um mundo que exige produtividade o tempo inteiro, fazendo com que o descanso pareça preguiça. Mas a natureza nos ensina o contrário: até a terra precisa de tempo para se recuperar entre uma colheita e outra.",
+          "Se hoje você só conseguiu fazer o básico, acolha isso com carinho. Respeitar os limites do seu corpo e da sua mente é a forma mais genuína de amor-próprio."
+        ]
+      },
+      {
+        id: 4,
+        title: "Você é mais forte do que os seus medos",
+        category: "Motivação",
+        readTime: "2 min de leitura",
+        summary: "O medo tenta nos proteger, mas não deve dirigir nossa vida. Descubra como caminhar mesmo com receio.",
+        paragraphs: [
+          "Coragem não é a ausência de medo, mas a decisão de que algo dentro de você é mais importante do que ele. Sentir receio diante do novo ou do difícil é profundamente humano.",
+          "Olhe para trás por um instante: quantas situações você achou que não suportaria e, ainda assim, atravessou? Confie na sua capacidade de se adaptar e aprender."
+        ]
+      },
+      {
+        id: 5,
+        title: "Pequenos rituais de paz para dias difíceis",
+        category: "Autocuidado",
+        readTime: "3 min de leitura",
+        summary: "Ideias simples e acessíveis para trazer conforto emocional quando o dia parecer pesado demais.",
+        paragraphs: [
+          "Nos dias cinzentos, crie pequenas âncoras de bem-estar: prepare um chá quente, ouça uma música que traga boas lembranças ou abra a janela para sentir o ar fresco.",
+          "Reduza o excesso de telas e notícias por algumas horas. Cuide de você como cuidaria de alguém que você ama muito."
+        ]
+      },
+      {
+        id: 6,
+        title: "Soltando o peso da autocrítica",
+        category: "Motivação",
+        readTime: "2 min de leitura",
+        summary: "Fale consigo mesmo(a) com a mesma doçura com que você aconselharia seu melhor amigo.",
+        paragraphs: [
+          "Muitas vezes somos nossos juízes mais severos. Quando erramos, repetimos frases duras que jamais diríamos a outra pessoa.",
+          "Da próxima vez que surgir um pensamento de autocrítica, pergunte-se: 'Eu diria isso para alguém que eu amo?'. Se a resposta for não, reformule a frase com compaixão."
+        ]
+      }
+    ];
+
+    const articlesGrid = document.getElementById('articles-grid');
+    const searchInput = document.getElementById('search-input');
+    const noResultsBox = document.getElementById('no-results-box');
+    let selectedCategory = 'todos';
+
+    function renderArticles() {
+      const query = searchInput.value.toLowerCase().trim();
+      const filtered = articlesData.filter(item => {
+        const matchesCategory = selectedCategory === 'todos' || item.category === selectedCategory;
+        const fullText = `${item.title} ${item.summary} ${item.category} ${item.paragraphs.join(' ')}`.toLowerCase();
+        const matchesSearch = fullText.includes(query);
+        return matchesCategory && matchesSearch;
+      });
+
+      articlesGrid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        noResultsBox.classList.remove('hidden');
+        return;
+      } else {
+        noResultsBox.classList.add('hidden');
+      }
+
+      filtered.forEach(article => {
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-3xl p-6 border border-areia-200 shadow-sm card-hover flex flex-col justify-between';
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-salvia-50 text-salvia-700 text-xs font-semibold">${article.category}</span>
+              <span class="text-xs text-slate-400">${article.readTime}</span>
+            </div>
+            <h3 class="font-serif-title text-xl font-semibold text-slate-800 leading-snug">${article.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">${article.summary}</p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-areia-100 flex items-center justify-between gap-2">
+            <button onclick="openArticleModal(${article.id})" class="text-salvia-600 hover:text-salvia-700 font-semibold text-sm flex items-center gap-1.5">
+              <span>Ler texto completo</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+            <button onclick="copyArticleSummary(${article.id})" class="p-2 rounded-xl text-slate-400 hover:text-salvia-600 hover:bg-salvia-50 transition-colors" title="Copiar mensagem">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        `;
+        articlesGrid.appendChild(card);
+      });
+    }
+
+    // Eventos de Filtro e Busca
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-salvia-600', 'text-white', 'font-semibold');
+          b.classList.add('bg-salvia-50', 'text-salvia-700', 'font-medium');
+        });
+        btn.classList.remove('bg-salvia-50', 'text-salvia-700', 'font-medium');
+        btn.classList.add('bg-salvia-600', 'text-white', 'font-semibold');
+
+        selectedCategory = btn.getAttribute('data-category');
+        renderArticles();
+      });
+    });
+
+    searchInput.addEventListener('input', renderArticles);
+    document.getElementById('btn-reset-search').addEventListener('click', () => {
+      searchInput.value = '';
+      selectedCategory = 'todos';
+      document.querySelector('[data-category="todos"]').click();
+    });
+
+    // Modal de Leitura
+    const modal = document.getElementById('article-modal');
+    let activeModalArticle = null;
+
+    window.openArticleModal = function(id) {
+      const article = articlesData.find(a => a.id === id);
+      if (!article) return;
+      activeModalArticle = article;
+
+      document.getElementById('modal-category').textContent = article.category;
+      document.getElementById('modal-title').textContent = article.title;
+      document.getElementById('modal-read-time').textContent = article.readTime;
+      document.getElementById('modal-body').innerHTML = article.paragraphs.map(p => `<p>${p}</p>`).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.copyArticleSummary = function(id) {
+      const article = articlesData.find(a => a.id === id);
+      if (article) {
+        copyTextToClipboard(`"${article.title}" — ${article.paragraphs[0]} (Via Caminho de Luz)`);
+      }
+    };
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+    document.getElementById('modal-done-btn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.getElementById('modal-copy-btn').addEventListener('click', () => {
+      if (activeModalArticle) {
+        copyTextToClipboard(`${activeModalArticle.title}\n\n${activeModalArticle.paragraphs.join('\n\n')}\n\n— Caminho de Luz`);
+      }
+    });
+
+    // Renderizar artigos iniciais
+    renderArticles();
+
+    // ==========================================
+    // 4. JOGO DE SUPERAÇÃO: TRILHA DA SUPERAÇÃO
+    // ==========================================
+    const gameStages = [
+      {
+        title: "A Nuvem da Ansiedade",
+        icon: "fa-cloud-bolt",
+        description: "Você acorda com a mente acelerada, preocupado(a) com mil problemas que ainda nem aconteceram.",
+        options: [
+          {
+            text: "Fazer 3 respirações profundas e focar apenas na primeira pequena tarefa do dia.",
+            points: 25,
+            isHealthy: true,
+            feedbackTitle: "Passo de Sabedoria! (+25 pts)",
+            feedbackText: "Ao trazer sua atenção para a respiração e dividir o dia em pequenas etapas, você acalma o sistema nervoso e retoma o controle do presente."
+          },
+          {
+            text: "Ficar rolando notícias ruins no celular tentando prever tudo o que pode dar errado.",
+            points: 10,
+            isHealthy: false,
+            feedbackTitle: "Aprendizado na Jornada (+10 pts)",
+            feedbackText: "O excesso de informações alimenta a ansiedade. Tudo bem perceber esse hábito — na próxima, tente guardar o celular por 15 minutos e respirar."
+          }
+        ]
+      },
+      {
+        title: "A Ponte da Autocrítica",
+        icon: "fa-scale-unbalanced",
+        description: "Algo não saiu como você planejou e uma voz interna começa a dizer que você nunca faz nada direito.",
+        options: [
+          {
+            text: "Acolher o erro com autocompaixão: 'Estou aprendendo e fiz o melhor que pude hoje.'",
+            points: 25,
+            isHealthy: true,
+            feedbackTitle: "Autocompaixão Ativada! (+25 pts)",
+            feedbackText: "Tratar a si mesmo(a) com gentileza reduz o estresse emocional e abre espaço para aprender sem se machucar."
+          },
+          {
+            text: "Se culpar o dia inteiro e desistir de tentar novamente.",
+            points: 10,
+            isHealthy: false,
+            feedbackTitle: "Você Merece Gentileza (+10 pts)",
+            feedbackText: "Errar faz parte de ser humano. Respire fundo e lembre-se: um tropeço não anula toda a sua caminhada."
+          }
+        ]
+      },
+      {
+        title: "O Vale do Isolamento",
+        icon: "fa-door-closed",
+        description: "O desânimo bateu forte e você sente vontade de se fechar e guardar toda a dor só para si.",
+        options: [
+          {
+            text: "Enviar uma mensagem para alguém de confiança ou buscar um canal de apoio como o CVV (188).",
+            points: 25,
+            isHealthy: true,
+            feedbackTitle: "Coragem para Conectar! (+25 pts)",
+            feedbackText: "Compartilhar o que sentimos divide o peso pela metade. Você nunca precisa atravessar o vale sozinho(a)."
+          },
+          {
+            text: "Fingir que está tudo bem e guardar tudo em silêncio.",
+            points: 10,
+            isHealthy: false,
+            feedbackTitle: "Sua Voz Importa (+10 pts)",
+            feedbackText: "Não há problema em não estar bem todos os dias. Abrir-se com alguém seguro é um passo poderoso de cura."
+          }
+        ]
+      },
+      {
+        title: "A Subida do Cansaço Mental",
+        icon: "fa-battery-quarter",
+        description: "Sua energia está baixa e você sente culpa por não conseguir acompanhar o ritmo de todo mundo.",
+        options: [
+          {
+            text: "Respeitar seu ritmo, beber água e tirar um tempo de descanso sem culpa.",
+            points: 25,
+            isHealthy: true,
+            feedbackTitle: "Equilíbrio Conquistado! (+25 pts)",
+            feedbackText: "Cada pessoa tem seu próprio tempo. Descansar recarrega suas forças para continuar subindo com saúde."
+          },
+          {
+            text: "Se comparar com a vida perfeita das redes sociais e se sentir insuficiente.",
+            points: 10,
+            isHealthy: false,
+            feedbackTitle: "Olhe para a Sua História (+10 pts)",
+            feedbackText: "As redes sociais mostram apenas recortes. Valorize os seus próprios passos reais!"
+          }
+        ]
+      },
+      {
+        title: "O Horizonte do Recomeço",
+        icon: "fa-sun",
+        description: "Você chegou perto do topo! Como deseja selar esse novo ciclo na sua vida?",
+        options: [
+          {
+            text: "Celebrar cada pequena vitória e lembrar que pedir ajuda e cuidar da mente é prioridade.",
+            points: 25,
+            isHealthy: true,
+            feedbackTitle: "Topo Alcançado! (+25 pts)",
+            feedbackText: "Incrível! Você concluiu a Trilha da Superação fortalecendo sua resiliência e amor-próprio."
+          },
+          {
+            text: "Dar um passo de cada vez com esperança no amanhã.",
+            points: 25,
+            isHealthy: true,
+            feedbackTitle: "Passo de Esperança! (+25 pts)",
+            feedbackText: "Um passo de cada vez é o segredo das grandes jornadas. Parabéns por chegar até aqui!"
+          }
+        ]
+      }
+    ];
+
+    let currentStageIndex = 0;
+    let gameScore = 0;
+
+    const startScreen = document.getElementById('game-start-screen');
+    const playScreen = document.getElementById('game-play-screen');
+    const endScreen = document.getElementById('game-end-screen');
+    const scoreDisplay = document.getElementById('game-score');
+    const stepLabel = document.getElementById('game-step-label');
+    const progressBar = document.getElementById('game-progress-bar');
+
+    function startGame() {
+      currentStageIndex = 0;
+      gameScore = 0;
+      scoreDisplay.textContent = '0';
+      startScreen.classList.add('hidden');
+      endScreen.classList.add('hidden');
+      playScreen.classList.remove('hidden');
+      loadStage(0);
+    }
+
+    function loadStage(index) {
+      const stage = gameStages[index];
+      const progressPercent = (index / gameStages.length) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+      stepLabel.textContent = `Etapa ${index + 1} de ${gameStages.length}`;
+
+      document.getElementById('obstacle-badge').textContent = `Desafio ${index + 1} de ${gameStages.length}`;
+      document.getElementById('obstacle-title').textContent = stage.title;
+      document.getElementById('obstacle-desc').textContent = stage.description;
+      document.getElementById('obstacle-icon').innerHTML = `<i class="fa-solid ${stage.icon}"></i>`;
+
+      const feedbackBox = document.getElementById('game-feedback');
+      feedbackBox.classList.add('hidden');
+
+      const optionsContainer = document.getElementById('game-options');
+      optionsContainer.innerHTML = '';
+
+      stage.options.forEach((opt, optIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-choice w-full text-left p-4 rounded-2xl border-2 border-areia-200 hover:border-salvia-500 bg-white hover:bg-salvia-50/50 transition-all flex items-center gap-3.5 text-sm sm:text-base text-slate-700 font-medium';
+        btn.innerHTML = `
+          <span class="w-7 h-7 shrink-0 rounded-full bg-salvia-100 text-salvia-700 font-bold text-xs flex items-center justify-center">${optIdx + 1}</span>
+          <span>${opt.text}</span>
+        `;
+        btn.addEventListener('click', () => handleOptionSelect(opt, btn));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleOptionSelect(option, selectedBtn) {
+      // Desabilitar botões após escolha
+      document.querySelectorAll('.option-choice').forEach(b => {
+        b.disabled = true;
+        b.classList.add('opacity-60', 'cursor-not-allowed');
+      });
+      selectedBtn.classList.remove('opacity-60', 'border-areia-200');
+      selectedBtn.classList.add('border-salvia-600', 'bg-salvia-50');
+
+      gameScore += option.points;
+      scoreDisplay.textContent = gameScore;
+
+      const feedbackBox = document.getElementById('game-feedback');
+      const feedbackIcon = document.getElementById('feedback-icon');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackText = document.getElementById('feedback-text');
+
+      feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-amber-50', 'border-amber-200', 'text-amber-900');
+
+      if (option.isHealthy) {
+        feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+        feedbackIcon.className = 'fa-solid fa-circle-check text-emerald-600 text-xl mt-0.5';
+      } else {
+        feedbackBox.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+        feedbackIcon.className = 'fa-solid fa-seedling text-amber-600 text-xl mt-0.5';
+      }
+
+      feedbackTitle.textContent = option.feedbackTitle;
+      feedbackText.textContent = option.feedbackText;
+    }
+
+    document.getElementById('btn-start-game').addEventListener('click', startGame);
+    document.getElementById('btn-restart-game').addEventListener('click', startGame);
+
+    document.getElementById('btn-next-step').addEventListener('click', () => {
+      currentStageIndex++;
+      if (currentStageIndex < gameStages.length) {
+        loadStage(currentStageIndex);
+      } else {
+        // Fim do jogo
+        progressBar.style.width = '100%';
+        stepLabel.textContent = 'Jornada Concluída!';
+        playScreen.classList.add('hidden');
+        endScreen.classList.remove('hidden');
+        document.getElementById('final-score').textContent = gameScore;
+      }
+    });
+
+    // ==========================================
+    // 5. FORMULÁRIO DE CONTATO VIA WHATSAPP
+    // ==========================================
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const feeling = document.getElementById('sender-feeling').value;
+      const message = document.getElementById('sender-message').value.trim();
+
+      const whatsappText = `Olá Maria Gabriela! Meu nome é *${name}*.\n*Motivo:* ${feeling}\n*Mensagem:* ${message}\n\n_(Enviado pelo site Caminho de Luz)_`;
+      const encodedText = encodeURIComponent(whatsappText);
+      const whatsappUrl = `https://wa.me/5532985114371?text=${encodedText}`;
+
+      showToast('Abrindo o WhatsApp para enviar sua mensagem...');
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
